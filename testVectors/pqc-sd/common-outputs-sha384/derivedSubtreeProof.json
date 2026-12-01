@@ -1,0 +1,37 @@
+{
+  "treeSize": 20,
+  "leafIndexes": [
+    0,
+    1,
+    8,
+    13,
+    14,
+    15
+  ],
+  "subtreeProof": [
+    {
+      "node": "N_2_4",
+      "value": "d057c0bbef6424de7b6cce77ca70505e8cd4227653ae1230e5c4f5c04531f6c2f4a4fcbee71261c8c2262b947d339362"
+    },
+    {
+      "node": "N_4_8",
+      "value": "11e3b7c1be45f817f410e88537246f30cb78f03b3f18ffb07bd6cbfe7ffbb182daebe0a3346f3599581e1bdbf3f6a716"
+    },
+    {
+      "node": "Leaf9",
+      "value": "b5ededdcd2f5ee264eb965ba080ec1bc6ce3f50f8f550046cab677f70e9c9ecf285d9fff49b2107fe6470df8a4f3a780"
+    },
+    {
+      "node": "N_10_12",
+      "value": "41945827d628f0960ffa091357b131a86940a9daff7900234921ffb2bfc6aebf59c71cd19907412fb252b7456464acb8"
+    },
+    {
+      "node": "Leaf12",
+      "value": "6edd80d90a696ba7849b5ee69c3616cf3b8df2e3d885d429f9b3e73063203c1273bd22c55ee5ce1c9d86713ad9a352a0"
+    },
+    {
+      "node": "N_16_20",
+      "value": "67e3202097f9fa7f85fc7f387960329189a1613a048ff30307ca59d8fd7c7e201fc431665a2cef40e0d8d23b5d613a87"
+    }
+  ]
+}
