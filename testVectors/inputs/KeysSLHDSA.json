@@ -1,7 +1,8 @@
 {
   "slh128s": {
-    "publicKeyHex": "4834a55ff26a17f3947a265bc421093a629d2e863381f8f9f6d64f707cf2e95b",
-    "secretKeyHex": "765d610794caa0dd67472ed92b8ec0b23c1d57c8ed25a9147be7dcd5dca241fb4834a55ff26a17f3947a265bc421093a629d2e863381f8f9f6d64f707cf2e95b",
-    "publicKeyMultibase": "uoCRINKVf8moX85R6JlvEIQk6Yp0uhjOB-Pn21k9wfPLpWw"
+    "publicKeyHex": "56d87a227374626a92a9dabc0f5e14c7a5b5be863dbbf01e76c5a301fa35025d",
+    "secretKeyHex": "6eb43d5549dfba08cf7007f8c75bdbc9b38cbf194ac3529e24978ff604402fdb56d87a227374626a92a9dabc0f5e14c7a5b5be863dbbf01e76c5a301fa35025d",
+    "publicKeyMultibase": "uoCRW2Hoic3RiapKp2rwPXhTHpbW-hj278B52xaMB-jUCXQ",
+    "secretKeyMultibase": "unSZutD1VSd-6CM9wB_jHW9vJs4y_GUrDUp4kl4_2BEAv21bYeiJzdGJqkqnavA9eFMeltb6GPbvwHnbFowH6NQJd"
   }
 }
