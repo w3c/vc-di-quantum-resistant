@@ -733,7 +733,10 @@ signatures in [[[#HashSigTable]]].
       <p>
 This specification supports cryptosuites based on both the Universal RDF Dataset
 Canonicalization Algorithm [[RDF-CANON]], `rdfc` and JSON Canonicalization
-Scheme [[RFC8785]], `jcs`.
+Scheme [[RFC8785]], `jcs`. Every `jcs` cryptosuite in this specification sets
+the |injectContext| and |hoistContext| parameters of
+[[[VC-DATA-INTEGRITY-1.1#CryptosuiteCommonAlgorithms]]] to `true`. Every `rdfc`
+cryptosuite leaves both parameters at their default value of `false`.
       </p>
       <p>
 Implementations SHOULD fetch and cache verification method information as
@@ -774,8 +777,10 @@ If |options|.|cryptosuite| is listed in [[[#CryptosuiteTable]]] then:
             <ol class="algorithm">
               <li>
 Set the values of the parameters `canonScheme`, `hashName`, `sigFunc`, and
-`verifyFunc`, as indicated in the section corresponding to the "Details" 
-column in the [[[#CryptosuiteTable]]] with  `proofEncoding` set to `base64`.
+`verifyFunc`, as indicated in the section corresponding to the "Details"
+column in the [[[#CryptosuiteTable]]] with `proofEncoding` set to `base64`.
+If `canonScheme` is `jcs`, set `injectContext` and `hoistContext` to `true`;
+otherwise leave them at their default value of `false`.
               </li>
               <li>
 Set |cryptosuite|.|createProof| to the algorithm in Section

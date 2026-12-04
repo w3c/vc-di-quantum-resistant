@@ -41,6 +41,10 @@
     "created": "2023-02-24T23:36:38Z",
     "verificationMethod": "did:key:uriTuLwWFBP30QGUZhhXsBSBWspERfapNvQ1QsHetEqe_7sOe4Lb4welJA6vg8enZKkuzd1jZS3V9abZyruw4PrRxWLi76yLVHuxtEdidQN0HgNEkBw",
     "proofPurpose": "assertionMethod",
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://w3id.org/citizenship/v4rc1"
+    ],
     "proofValue": "uto0T383V7SMzNgC8UBSspJdB_bmBymmeK6tRL7-haalTU15f8UaD2SUAbpgrtjus5WlWr_bGyA_Mq04qjp83OsSsvN-TtWFQl_hLooUOl7GmHxXtdPrzJJqTSA5LUVOI_-KJcj3BFXw5YwQsyZzNd8dms6CeZWJSrGD2DeSn1ASfzAAj_BaRX8I8-WkrynkWQoc-Sfvbg0REZueePnt0HB_KzXaKUAnMJSKY5ShHqwLnJOckmDBMDgeuJSMyKApCDES3X7tCBQc"
   }
 }
