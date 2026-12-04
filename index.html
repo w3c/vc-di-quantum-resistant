@@ -697,7 +697,7 @@ specification can be found in appendix [[[#TestVectors]]].
       <h2>Algorithms</h2>
       <p>
 The following sections describe multiple Data Integrity cryptographic suites
-that utilize quantum safe signature algorithms at different claimed security
+that utilize quantum resistant signature algorithms at different claimed security
 categories. For a given claimed security category, an appropriate hash function
 is specified.
       </p>
@@ -1890,7 +1890,7 @@ each cryptosuite test case is given below.
         <p class="note">
 The output of the <em>Proof Serialization</em> common algorithm is not given
 separately since it is contained in the `proofValue` attribute in the following
-examples and can be quite lengthy for some quantum safe signature algorithms.
+examples and can be quite lengthy for some quantum resistant signature algorithms.
         </p>
         <section>
           <h4>Cryptosuite `mldsa44-rdfc-2024`</h4>
@@ -1965,9 +1965,9 @@ examples and can be quite lengthy for some quantum safe signature algorithms.
         </section>
       </section>
       <section id="PQC-SD-TV">
-        <h3>Quantum Safe Selective Disclosure</h3>
+        <h3>Quantum Resistant Selective Disclosure</h3>
         <p>
-The Quantum-Safe-SD cryptosuites of [[[#SDCryptosuiteTable]]] use the
+The Quantum-Resistant-SD cryptosuites of [[[#SDCryptosuiteTable]]] use the
 [=SHoC=] approach of [[VC-DATA-INTEGRITY-1.1]], with the salted hashes of the
 non-mandatory <em>claims</em> aggregated in a Merkle tree. The test vectors in
 this section follow the algorithms of
