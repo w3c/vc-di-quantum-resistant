@@ -520,7 +520,7 @@ specification MUST start with the corresponding multi-byte prefix for the
 signature named in [[[#SecretMultiKeyTable]]] followed by the raw secret key bytes.
 This multi-byte prefix is the varint expression of the varint code
 given in the previous table.
-The resulting value will have a byte length given by the raw public key size in
+The resulting value will have a byte length given by the raw secret key size in
 the table plus the length of the multi-byte prefix. This value MUST then be
 encoded
 using the base-64-url alphabet, according to the
