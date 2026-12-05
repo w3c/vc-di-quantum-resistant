@@ -517,10 +517,10 @@ the corresponding seed is an implementation decision.
           <p>
 The Multikey encoding of a secret key for a signature supported by this
 specification MUST start with the corresponding multi-byte prefix for the
-signature named in [[[#SecretMultiKeyTable]]] followed by the raw public key bytes.
+signature named in [[[#SecretMultiKeyTable]]] followed by the raw secret key bytes.
 This multi-byte prefix is the varint expression of the varint code
 given in the previous table.
-The resulting value will have a byte length given by the raw public key size in
+The resulting value will have a byte length given by the raw secret key size in
 the table plus the length of the multi-byte prefix. This value MUST then be
 encoded
 using the base-64-url alphabet, according to the
@@ -969,7 +969,7 @@ function family, as shown in [[[#SLHSigTable]]].
 Supporting both Universal RDF Dataset Canonicalization Algorithm [[RDF-CANON]],
 "`rdfc`", JSON Canonicalization Scheme [[RFC8785]], "`jcs`", and a maximum
 security category of 1, leads to the
-family of ML-DSA cryptosuites given in [[[#SLHSuiteTable]]].
+family of SLH-DSA cryptosuites given in [[[#SLHSuiteTable]]].
         </p>
         <table id="SLHSuiteTable" class="data numbered">
           <caption><em>Supported SLH-DSA Cryptosuites.</em> </caption>
