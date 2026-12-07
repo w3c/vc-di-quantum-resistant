@@ -1768,6 +1768,15 @@ The Proof Configuration algorithm output is dependent on the specific <em>proof
 options</em> as well as the parameters, hence an output test vector for Proof
 Configuration is given for each supported `cryptosuite`.
           </p>
+          <p class="note">
+For `rdfc`, the Proof Configuration output is canonical N-Quads, in which every
+statement, including the last, ends with a line feed (U+000A). The examples
+below do not show the final line feed, but it is part of the output and of the
+input to the <em>Hashing</em> algorithm. The exact bytes are in the
+corresponding files in the
+<a href="https://github.com/w3c/vc-di-quantum-resistant/tree/main/testVectors/commonAlgs">`testVectors/commonAlgs`</a> directory. The
+`jcs` output does not end with a line feed.
+          </p>
         <section>
           <h4>Proof Configuration (`rdfc`, `sha-256`)</h4>
           <pre class="example nohighlight" title="Proof Configuration mldsa44-rdfc-2024"
@@ -1833,6 +1842,15 @@ In addition to the common <a>unsecured data document</a> the Transform algorithm
 takes parameters |canonScheme| and |hashName|. Only in the case of |canonScheme|
 equal to `rdfc` does the |hashName| parameter matter. This is reflected in the
 set of Transformation output test vectors given below.
+        </p>
+        <p class="note">
+For `rdfc`, the Transformation output is canonical N-Quads, in which every
+statement, including the last, ends with a line feed (U+000A). The examples
+below do not show the final line feed, but it is part of the output and of the
+input to the <em>Hashing</em> algorithm. The exact bytes are in the
+corresponding files in the
+<a href="https://github.com/w3c/vc-di-quantum-resistant/tree/main/testVectors/commonAlgs">`testVectors/commonAlgs`</a> directory. The
+`jcs` output does not end with a line feed.
         </p>
         <section>
           <h4>Transform (`rdfc`, `sha-256`)</h4>
