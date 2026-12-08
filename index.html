@@ -2213,6 +2213,104 @@ cryptosuites is shown below.
 
       <!-- End  of SD Test Vector  Section -->
       </section>
+      <section id="PQC-SD-SIC-TV">
+        <h3>Quantum Resistant Selective Disclosure with SIC</h3>
+        <p>
+The `falcon512-sd-2024` and `sqisign1-sd-2024` cryptosuites can also use the
+[=SIC=] approach of [[VC-DATA-INTEGRITY-1.1]], where every non-mandatory
+<em>claim</em> is signed individually with a key pair that is scoped to the
+proof. The test vectors in this section follow
+[[[VC-DATA-INTEGRITY-1.1#create-base-proof]]] and
+[[[VC-DATA-INTEGRITY-1.1#add-derived-proof]]] with the SIC sub-algorithms. They
+use the same unsigned document, proof options, example keys, mandatory
+pointers, HMAC key, and selective pointers as [[[#PQC-SD-TV]]]. The SIC
+approach does not use a salt seed.
+        </p>
+
+        <section>
+          <h4>SIC Base Outputs</h4>
+          <p>
+The result of [[[VC-DATA-INTEGRITY-1.1#TransformSD]]] depends on the document,
+HMAC key, hash, and mandatory pointers but not the signature algorithm, so it is
+the same for both cryptosuites. It is shown below as given for
+`falcon512-sd-2024`.
+          </p>
+          <pre class="example nohighlight" title="SIC Base Transform" data-include="testVectors/pqc-sd/sic/falcon512-sd-2024/addBaseTransform.json"
+          data-include-format="text"></pre>
+
+          <p>
+[[[VC-DATA-INTEGRITY-1.1#HashSD]]] computes a cryptosuite specific
+<em>proofHash</em> and a <em>mandatoryHash</em> over the mandatory
+<em>claims</em>, shown below for each cryptosuite.
+          </p>
+          <pre class="example nohighlight" title="SIC Base Hashes" data-include="testVectors/pqc-sd/sic/specificHashes.json"
+          data-include-format="text"></pre>
+
+          <p>
+In [[[VC-DATA-INTEGRITY-1.1#SerializeBase-SIC]]], a proof-scoped key pair is
+generated and each of the 20 non-mandatory <em>claims</em> is signed with its
+private key. The data signed with the issuer key, <em>toSign</em>, is the
+concatenation of the <em>proofHash</em>, the multikey expression of the
+proof-scoped public key, <em>publicKeyProofScoped</em>, and the
+<em>mandatoryHash</em>. The base proof value starts with the header bytes
+`0xd9`, `0x5d`, and `0x00`, followed by the CBOR encoding of the
+<em>baseSignature</em>, <em>publicKeyProofScoped</em>, <em>hmacKey</em>,
+<em>signatures</em>, and <em>mandatoryPointers</em>. The proof-scoped public
+keys and the signature values in hex are shown in
+[[[#example-sic-signatures]]]. The final output of
+[[[VC-DATA-INTEGRITY-1.1#create-base-proof]]] for each cryptosuite is shown
+below.
+          </p>
+          <pre class="example nohighlight" title="falcon512-sd-2024 SIC Base" data-include="testVectors/pqc-sd/sic/falcon512-sd-2024/addSignedSDBase.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="sqisign1-sd-2024 SIC Base" data-include="testVectors/pqc-sd/sic/sqisign1-sd-2024/addSignedSDBase.json"
+          data-include-format="text"></pre>
+          <p class="note">
+FALCON and SQIsign signing is randomized and the proof-scoped key pair is
+generated anew for every base proof, so a regenerated base proof will differ
+from the one shown here. You can <em>verify</em> each signature value against
+its corresponding input <em>message</em>, but you cannot compare signature
+values or proof-scoped keys to validate these test vectors.
+          </p>
+        </section>
+
+        <section>
+          <h4>SIC Derive Outputs</h4>
+          <p>
+The holder starts with [[[VC-DATA-INTEGRITY-1.1#CreateDisclosureData]]], based
+on the <em>document</em>, <em>base proof</em>, and <em>selective
+pointers</em>. The <em>selectiveIndexes</em> are the positions of the disclosed
+<em>claims</em> among the non-mandatory <em>claims</em> and the
+<em>mandatoryIndexes</em> are the positions of the mandatory <em>claims</em>
+in the revealed document. These values do not depend on the signature
+algorithm and are shown below as given for `falcon512-sd-2024`.
+          </p>
+          <pre class="example nohighlight" title="SIC Derived Disclosure" data-include="testVectors/pqc-sd/sic/falcon512-sd-2024/derivedDisclosure.json"
+          data-include-format="text"></pre>
+
+          <p>
+In [[[VC-DATA-INTEGRITY-1.1#SerializeDerived-SIC]]], only the signatures at the
+<em>selectiveIndexes</em> are kept. The derived proof value starts with the
+header bytes `0xd9`, `0x5d`, and `0x01`, followed by the CBOR encoding of the
+<em>baseSignature</em>, <em>publicKeyProofScoped</em>, the six revealed
+<em>signatures</em>, the compressed label map, and the
+<em>mandatoryIndexes</em>. The proof-scoped public keys and all signature
+values, including the revealed ones, are shown below.
+          </p>
+          <pre class="example nohighlight" title="SIC Signatures" data-include="testVectors/pqc-sd/sic/specificSignatures.json"
+          data-include-format="text"></pre>
+
+          <p>
+The final output, i.e., the signed derived document, from
+[[[VC-DATA-INTEGRITY-1.1#add-derived-proof]]] for each cryptosuite is shown
+below.
+          </p>
+          <pre class="example nohighlight" title="falcon512-sd-2024 SIC Derived" data-include="testVectors/pqc-sd/sic/falcon512-sd-2024/derivedRevealDocument.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="sqisign1-sd-2024 SIC Derived" data-include="testVectors/pqc-sd/sic/sqisign1-sd-2024/derivedRevealDocument.json"
+          data-include-format="text"></pre>
+        </section>
+      </section>
     </section>
 
     <section class="informative">
