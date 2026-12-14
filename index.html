@@ -1674,19 +1674,24 @@ privacy assumptions.
       <h3>Selective and Unlinkable Disclosure</h3>
 
       <p>
-The cryptographic suites described in this specification do not support
-[=selective disclosure=] or [=unlinkable disclosure=]. If
-[=selective disclosure=] is a desired feature, readers might find the
-[[[?VC-DI-ECDSA]]] specification useful. If [=unlinkable disclosure=] is of
-interest, the [[[?VC-DI-BBS]]] specification provides an unlinkable digital
-signature mechanism.
+All of the cryptographic suites listed in [[[#SDCryptosuiteTable]]] support
+[=selective disclosure=] using the [=SHoC=] approach of
+[[VC-DATA-INTEGRITY-1.1]], and `falcon512-sd-2024` and `sqisign1-sd-2024` can
+also use the [=SIC=] approach. The other cryptographic suites described in this
+specification do not support [=selective disclosure=].
       </p>
-      <p class="ednote">
-A relatively efficient selective, but not unlinkable, disclosure
-mechanism can be created by combining the selective disclosure functions
-defined in [[[?VC-DI-ECDSA]]] with the "salted hash" approach of
-<a href="https://www.rfc-editor.org/rfc/rfc9901.html">SD-JWT</a>, if
-there is sufficient interest.
+      <p>
+None of the cryptographic suites described in this specification support
+[=unlinkable disclosure=]. Every derived proof created from the same base proof
+contains the same issuer signature and, for the [=SIC=] approach, the same
+proof-scoped public key, so a verifier that receives more than one of these
+derived proofs can link them, as described in
+[[[VC-DATA-INTEGRITY-1.1#unlinkability]]]. An issuer can reduce this linkability by issuing
+several copies of a credential, each with its own base proof, so that a holder
+can present a different copy each time. If [=unlinkable disclosure=] is of interest, the
+[[[?VC-DI-BBS]]] specification provides an unlinkable digital signature
+mechanism, although its signatures are based on pairing-friendly elliptic
+curves and are not quantum resistant.
       </p>
 
     </section>
