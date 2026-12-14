@@ -679,11 +679,12 @@ disclosure cryptosuites.
 The value of the `proofValue` property of the proof MUST be a signature produced
 by the signature algorithm corresponding to the `cryptosuite` given in
 [[[#CryptosuiteTable]]].
-This signature is produced according to using the algorithms specified in section
-[[[#Algorithms]]], then encoded using the base-64-url-nopad header and
-alphabet as described in the
-<a href="https://www.w3.org/TR/cid-1.0/#multibase-0">
-Multibase section</a> of [[CID]].
+This signature is produced using the algorithms specified in section
+[[[#Algorithms]]], then encoded with the `base64url` proof encoding defined in
+[[[VC-DATA-INTEGRITY-1.1#proof-encodings]]]: the base64url-no-pad
+<a href="https://www.w3.org/TR/cid-1.0/#multibase-0">Multibase</a> encoding,
+that is, the character `u` followed by the base64url encoding of the signature
+without padding, as described in the Multibase section of [[CID]].
           </p>
           <p class="informative">
 Examples of the `proofValue` for all the cryptosuites defined in this
@@ -778,7 +779,8 @@ If |options|.|cryptosuite| is listed in [[[#CryptosuiteTable]]] then:
               <li>
 Set the values of the parameters `canonScheme`, `hashName`, `sigFunc`, and
 `verifyFunc`, as indicated in the section corresponding to the "Details"
-column in the [[[#CryptosuiteTable]]] with `proofEncoding` set to `base64`.
+column in the [[[#CryptosuiteTable]]] with `proofEncoding` set to `base64url`
+(see [[[VC-DATA-INTEGRITY-1.1#proof-encodings]]]).
 If `canonScheme` is `jcs`, set `injectContext` and `hoistContext` to `true`;
 otherwise leave them at their default value of `false`.
               </li>
