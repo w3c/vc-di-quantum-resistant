@@ -384,12 +384,12 @@ expression of a public key.
                 <td>0x9124</td>
                 <td>1952</td>
               </tr>
-              <!-- <tr>
+              <tr>
                 <td>ML-DSA-87</td>
                 <td>0x1212</td>
                 <td>0x9224</td>
                 <td>2592</td>
-              </tr> -->
+              </tr>
               <tr>
                 <td>SLH-DSA-SHA2-128s</td>
                 <td>0x1220</td>
@@ -487,6 +487,18 @@ private key).
                 <td>ML-DSA-65 seed<sup>1</sup></td>
                 <td>0x131b</td>
                 <td>0x9b26</td>
+                <td>32</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-87 key<sup>1</sup></td>
+                <td>0x1319</td>
+                <td>0x9926</td>
+                <td>4896</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-87 seed<sup>1</sup></td>
+                <td>0x131c</td>
+                <td>0x9c26</td>
                 <td>32</td>
               </tr>
               <tr>
@@ -606,16 +618,18 @@ disclosure cryptosuites.
                 <td>3309</td>
                 <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
               </tr>
-              <!-- <tr>
+              <tr>
                 <td>`mldsa87-rdfc-2024`</td>
                 <td>ML-DSA-87</td>
                 <td>4627</td>
+                <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
               </tr>
               <tr>
                 <td>`mldsa87-jcs-2024`</td>
                 <td>ML-DSA-87</td>
                 <td>4627</td>
-              </tr> -->
+                <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
+              </tr>
               <tr>
                 <td>`slhdsa128-rdfc-2024`</td>
                 <td>SLH-DSA-SHA2-128s</td>
@@ -870,8 +884,9 @@ signature sizes are summarized in [[[#MLSummaryTable]]].
 
         <p>
 Supporting both the Universal RDF Dataset Canonicalization Algorithm [[RDF-CANON]],
-"`rdfc`", the JSON Canonicalization Scheme [[RFC8785]], "`jcs`", and a maximum
-security category of 2, leads to the
+"`rdfc`", the JSON Canonicalization Scheme [[RFC8785]], "`jcs`", and all three
+ML-DSA parameter sets, each with the hash for its security category
+([[[#HashSigTable]]]), leads to the
 family of ML-DSA cryptosuites given in [[[#MLSuitesTable]]].
         </p>
         <table id="MLSuitesTable" class="data numbered">
@@ -909,7 +924,7 @@ family of ML-DSA cryptosuites given in [[[#MLSuitesTable]]].
               <td>ML-DSA-65</td>
               <td>SHA-384</td>
             </tr>
-            <!-- <tr>
+            <tr>
               <td>`mldsa87-rdfc-2024`</td>
               <td>RDFC</td>
               <td>ML-DSA-87</td>
@@ -920,7 +935,7 @@ family of ML-DSA cryptosuites given in [[[#MLSuitesTable]]].
               <td>JCS</td>
               <td>ML-DSA-87</td>
               <td>SHA-512</td>
-            </tr> -->
+            </tr>
           </tbody>
         </table>
 
@@ -1747,7 +1762,7 @@ Cryptographic keys for used to generate output for specific signature suites are
 given below. This includes public and private (secret) keys in hexadeximal
 format and the public key as a `publicKeyMultibase`.
           </p>
-          <pre class="example nohighlight" title="Private and Public keys for ML-DSA-44 and ML-DSA-65"
+          <pre class="example nohighlight" title="Private and Public keys for ML-DSA-44, ML-DSA-65, and ML-DSA-87"
           data-include="testVectors/inputs/KeysMLDSA.json"
           data-include-format="text">
           </pre>
@@ -1814,6 +1829,13 @@ corresponding files in the
           </pre>
         </section>
         <section>
+          <h5>Proof Configuration (`rdfc`, `sha-512`)</h5>
+          <pre class="example nohighlight" title="Proof Configuration mldsa87-rdfc-2024"
+          data-include="testVectors/commonAlgs/proofConfig-mldsa87-rdfc-2024.txt"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
           <h5>Proof Configuration (`jcs`)</h5>
 
           <pre class="example nohighlight" title="Proof Configuration mldsa44-jcs-2024"
@@ -1823,6 +1845,11 @@ corresponding files in the
 
           <pre class="example nohighlight" title="Proof Configuration mldsa65-jcs-2024"
           data-include="testVectors/commonAlgs/proofConfig-mldsa65-jcs-2024.txt"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Proof Configuration mldsa87-jcs-2024"
+          data-include="testVectors/commonAlgs/proofConfig-mldsa87-jcs-2024.txt"
           data-include-format="text">
           </pre>
 
@@ -1947,6 +1974,20 @@ examples and can be quite lengthy for some quantum resistant signature algorithm
           <h4>Cryptosuite `mldsa65-jcs-2024`</h4>
           <pre class="example nohighlight" title="Signed credential `mldsa65-jcs-2024`"
           data-include="testVectors/mldsa65-jcs-2024/signed-mldsa65-jcs-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h4>Cryptosuite `mldsa87-rdfc-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `mldsa87-rdfc-2024`"
+          data-include="testVectors/mldsa87-rdfc-2024/signed-mldsa87-rdfc-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h4>Cryptosuite `mldsa87-jcs-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `mldsa87-jcs-2024`"
+          data-include="testVectors/mldsa87-jcs-2024/signed-mldsa87-jcs-2024.json"
           data-include-format="text">
           </pre>
         </section>
