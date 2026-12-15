@@ -384,12 +384,12 @@ expression of a public key.
                 <td>0x9124</td>
                 <td>1952</td>
               </tr>
-              <!-- <tr>
+              <tr>
                 <td>ML-DSA-87</td>
                 <td>0x1212</td>
                 <td>0x9224</td>
                 <td>2592</td>
-              </tr> -->
+              </tr>
               <tr>
                 <td>SLH-DSA-SHA2-128s</td>
                 <td>0x1220</td>
@@ -487,6 +487,18 @@ private key).
                 <td>ML-DSA-65 seed<sup>1</sup></td>
                 <td>0x131b</td>
                 <td>0x9b26</td>
+                <td>32</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-87 key<sup>1</sup></td>
+                <td>0x1319</td>
+                <td>0x9926</td>
+                <td>4896</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-87 seed<sup>1</sup></td>
+                <td>0x131c</td>
+                <td>0x9c26</td>
                 <td>32</td>
               </tr>
               <tr>
@@ -606,16 +618,18 @@ disclosure cryptosuites.
                 <td>3309</td>
                 <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
               </tr>
-              <!-- <tr>
+              <tr>
                 <td>`mldsa87-rdfc-2024`</td>
                 <td>ML-DSA-87</td>
                 <td>4627</td>
+                <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
               </tr>
               <tr>
                 <td>`mldsa87-jcs-2024`</td>
                 <td>ML-DSA-87</td>
                 <td>4627</td>
-              </tr> -->
+                <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
+              </tr>
               <tr>
                 <td>`slhdsa128-rdfc-2024`</td>
                 <td>SLH-DSA-SHA2-128s</td>
@@ -870,8 +884,9 @@ signature sizes are summarized in [[[#MLSummaryTable]]].
 
         <p>
 Supporting both the Universal RDF Dataset Canonicalization Algorithm [[RDF-CANON]],
-"`rdfc`", the JSON Canonicalization Scheme [[RFC8785]], "`jcs`", and a maximum
-security category of 2, leads to the
+"`rdfc`", the JSON Canonicalization Scheme [[RFC8785]], "`jcs`", and all three
+ML-DSA parameter sets, each with the hash for its security category
+([[[#HashSigTable]]]), leads to the
 family of ML-DSA cryptosuites given in [[[#MLSuitesTable]]].
         </p>
         <table id="MLSuitesTable" class="data numbered">
@@ -909,7 +924,7 @@ family of ML-DSA cryptosuites given in [[[#MLSuitesTable]]].
               <td>ML-DSA-65</td>
               <td>SHA-384</td>
             </tr>
-            <!-- <tr>
+            <tr>
               <td>`mldsa87-rdfc-2024`</td>
               <td>RDFC</td>
               <td>ML-DSA-87</td>
@@ -920,7 +935,7 @@ family of ML-DSA cryptosuites given in [[[#MLSuitesTable]]].
               <td>JCS</td>
               <td>ML-DSA-87</td>
               <td>SHA-512</td>
-            </tr> -->
+            </tr>
           </tbody>
         </table>
 
@@ -1259,6 +1274,14 @@ utilize the advanced features of [[RDF-CANON]].
                 <td>ML-DSA-65</td>
                 <td>3309</td>
                 <td>SHA-384</td>
+                <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
+              </tr>
+              <tr>
+                <td>`mldsa87-sd-2024`</td>
+                <td>[=SHoC=]</td>
+                <td>ML-DSA-87</td>
+                <td>4627</td>
+                <td>SHA-512</td>
                 <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
               </tr>
               <tr>
@@ -1747,7 +1770,7 @@ Cryptographic keys for used to generate output for specific signature suites are
 given below. This includes public and private (secret) keys in hexadeximal
 format and the public key as a `publicKeyMultibase`.
           </p>
-          <pre class="example nohighlight" title="Private and Public keys for ML-DSA-44 and ML-DSA-65"
+          <pre class="example nohighlight" title="Private and Public keys for ML-DSA-44, ML-DSA-65, and ML-DSA-87"
           data-include="testVectors/inputs/KeysMLDSA.json"
           data-include-format="text">
           </pre>
@@ -1814,6 +1837,13 @@ corresponding files in the
           </pre>
         </section>
         <section>
+          <h5>Proof Configuration (`rdfc`, `sha-512`)</h5>
+          <pre class="example nohighlight" title="Proof Configuration mldsa87-rdfc-2024"
+          data-include="testVectors/commonAlgs/proofConfig-mldsa87-rdfc-2024.txt"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
           <h5>Proof Configuration (`jcs`)</h5>
 
           <pre class="example nohighlight" title="Proof Configuration mldsa44-jcs-2024"
@@ -1823,6 +1853,11 @@ corresponding files in the
 
           <pre class="example nohighlight" title="Proof Configuration mldsa65-jcs-2024"
           data-include="testVectors/commonAlgs/proofConfig-mldsa65-jcs-2024.txt"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Proof Configuration mldsa87-jcs-2024"
+          data-include="testVectors/commonAlgs/proofConfig-mldsa87-jcs-2024.txt"
           data-include-format="text">
           </pre>
 
@@ -1951,6 +1986,20 @@ examples and can be quite lengthy for some quantum resistant signature algorithm
           </pre>
         </section>
         <section>
+          <h4>Cryptosuite `mldsa87-rdfc-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `mldsa87-rdfc-2024`"
+          data-include="testVectors/mldsa87-rdfc-2024/signed-mldsa87-rdfc-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h4>Cryptosuite `mldsa87-jcs-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `mldsa87-jcs-2024`"
+          data-include="testVectors/mldsa87-jcs-2024/signed-mldsa87-jcs-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
           <h4>Cryptosuite `slhdsa128-rdfc-2024`</h4>
           <pre class="example nohighlight" title="Signed credential `slhdsa128-rdfc-2024`"
           data-include="testVectors/slhdsa128-rdfc-2024/signed-slhdsa128-rdfc-2024.json"
@@ -2005,7 +2054,7 @@ this section follow the algorithms of
 [[[VC-DATA-INTEGRITY-1.1#add-derived-proof]]]. They use the same set of common
 inputs described in [[[#test-vector-common-inputs]]], this includes the
 <em>unsigned document</em>, <em>proof options</em> and the example keys for
-ML-DSA-44, ML-DSA-65, SLH-DSA-SHA2-128s, and FALCON-512.
+ML-DSA-44, ML-DSA-65, ML-DSA-87, SLH-DSA-SHA2-128s, and FALCON-512.
         </p>
         <p>
 Each cryptosuite uses the hash given in [[[#SDCryptosuiteTable]]] throughout:
@@ -2015,7 +2064,8 @@ blank node identifiers, the salt derivation, and the Merkle tree. Salts are
 half the hash output length. The outputs that do not depend on the signature
 algorithm are therefore common to the cryptosuites that use the same hash, and
 are shown separately for SHA-256 (`mldsa44-sd-2024`, `slhdsa128-sd-2024`,
-`falcon512-sd-2024`, and `sqisign1-sd-2024`) and SHA-384 (`mldsa65-sd-2024`).
+`falcon512-sd-2024`, and `sqisign1-sd-2024`), SHA-384 (`mldsa65-sd-2024`), and
+SHA-512 (`mldsa87-sd-2024`).
         </p>
 
         <section>
@@ -2030,21 +2080,25 @@ specified by the issuer is given via an array of JSON pointers as shown below.
           <p>
 An HMAC key is used to shuffle the blank node identifiers of the transformed
 document. Its length is the hash output length. We use the following HMAC keys
-for the SHA-256 and the SHA-384 selective disclosure test vectors.
+for the SHA-256, SHA-384, and SHA-512 selective disclosure test vectors.
           </p>
           <pre class="example nohighlight" title="HMAC Key" data-include="testVectors/inputs/HMACKey.json"
           data-include-format="text"></pre>
           <pre class="example nohighlight" title="HMAC Key, SHA-384" data-include="testVectors/inputs/HMACKey384.json"
           data-include-format="text"></pre>
+          <pre class="example nohighlight" title="HMAC Key, SHA-512" data-include="testVectors/inputs/HMACKey512.json"
+          data-include-format="text"></pre>
           <p>
 The salts for the salted hashes are derived from a salt seed using
 [[[VC-DATA-INTEGRITY-1.1#DeriveSaltsSD]]]. We use the following salt seeds,
-each the hash output length, for the SHA-256 and the SHA-384 selective
+each the hash output length, for the SHA-256, SHA-384, and SHA-512 selective
 disclosure test vectors.
           </p>
           <pre class="example nohighlight" title="Salt Seed" data-include="testVectors/inputs/SaltSeed.json"
           data-include-format="text"></pre>
           <pre class="example nohighlight" title="Salt Seed, SHA-384" data-include="testVectors/inputs/SaltSeed384.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="Salt Seed, SHA-512" data-include="testVectors/inputs/SaltSeed512.json"
           data-include-format="text"></pre>
           <p class="warning">
 The salt seeds above were chosen so that these test vectors can be reproduced.
@@ -2125,6 +2179,25 @@ salts, the leaf hashes, and the <em>merkleRoot</em> all differ.
         </section>
 
         <section>
+          <h4>SD Base Common Outputs, SHA-512</h4>
+          <p>
+The same steps for `mldsa87-sd-2024`, which uses SHA-512, with the SHA-512 HMAC
+key and salt seed. Unlike with SHA-384, the HMAC shuffle assigns different
+blank node identifiers than with SHA-256, which changes the order of the
+non-mandatory <em>claims</em>. The <em>mandatoryHash</em>, the 32-byte salts,
+the leaf hashes, and the <em>merkleRoot</em> all differ.
+          </p>
+          <pre class="example nohighlight" title="SD Base Transform, SHA-512" data-include="testVectors/pqc-sd/common-outputs-sha512/addBaseTransform.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="SD Base Mandatory Hash, SHA-512" data-include="testVectors/pqc-sd/common-outputs-sha512/addMandatoryHash.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="SD Base Salts, SHA-512" data-include="testVectors/pqc-sd/common-outputs-sha512/addSalts.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="SD Base Merkle Tree, SHA-512" data-include="testVectors/pqc-sd/common-outputs-sha512/addMerkleData.json"
+          data-include-format="text"></pre>
+        </section>
+
+        <section>
           <h4>SD Base Signature Specific Outputs</h4>
           <p>
 The cryptosuite specific outputs of the base proof start with the
@@ -2147,6 +2220,8 @@ shown in [[[#example-pqc-signatures]]].
           <pre class="example nohighlight" title="mldsa44-sd-2024 Base" data-include="testVectors/pqc-sd/mldsa44-sd-2024/addSignedSDBase.json"
           data-include-format="text"></pre>
           <pre class="example nohighlight" title="mldsa65-sd-2024 Base" data-include="testVectors/pqc-sd/mldsa65-sd-2024/addSignedSDBase.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="mldsa87-sd-2024 Base" data-include="testVectors/pqc-sd/mldsa87-sd-2024/addSignedSDBase.json"
           data-include-format="text"></pre>
           <pre class="example nohighlight" title="slhdsa128-sd-2024 Base" data-include="testVectors/pqc-sd/slhdsa128-sd-2024/addSignedSDBase.json"
           data-include-format="text"></pre>
@@ -2213,6 +2288,22 @@ document does not depend on the hash and is the same as for SHA-256.
           <pre class="example nohighlight" title="Subtree Proof with Node Names, SHA-384" data-include="testVectors/pqc-sd/common-outputs-sha384/derivedSubtreeProof.json"
           data-include-format="text"></pre>
         </section>
+
+        <section>
+          <h4>SD Derive Common Outputs, SHA-512</h4>
+          <p>
+The derived proof values for `mldsa87-sd-2024`, other than the
+<em>signature</em>, are shown below. The salts are 32 bytes and the
+<em>subtreeProof</em> values 64 bytes. With the <em>claims</em> in a different
+order, the same selective pointers disclose leaves 0, 1, 8, 17, 18, and 19, so
+the <em>subtreeProof</em> covers different nodes than for SHA-256. The
+unsigned revealed document is the same as for SHA-256.
+          </p>
+          <pre class="example nohighlight" title="Derived Proof Data - Common, SHA-512" data-include="testVectors/pqc-sd/common-outputs-sha512/derivedDisclosure.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="Subtree Proof with Node Names, SHA-512" data-include="testVectors/pqc-sd/common-outputs-sha512/derivedSubtreeProof.json"
+          data-include-format="text"></pre>
+        </section>
         <section>
           <h4>SD Derive Signature Specific Outputs</h4>
 
@@ -2232,6 +2323,8 @@ cryptosuites is shown below.
           <pre class="example nohighlight" title="mldsa44-sd-2024 Derived" data-include="testVectors/pqc-sd/mldsa44-sd-2024/derivedRevealDocument.json"
           data-include-format="text"></pre>
           <pre class="example nohighlight" title="mldsa65-sd-2024 Derived" data-include="testVectors/pqc-sd/mldsa65-sd-2024/derivedRevealDocument.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="mldsa87-sd-2024 Derived" data-include="testVectors/pqc-sd/mldsa87-sd-2024/derivedRevealDocument.json"
           data-include-format="text"></pre>
           <pre class="example nohighlight" title="slhdsa128-sd-2024 Derived" data-include="testVectors/pqc-sd/slhdsa128-sd-2024/derivedRevealDocument.json"
           data-include-format="text"></pre>
